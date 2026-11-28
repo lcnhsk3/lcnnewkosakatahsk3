@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="google" content="notranslate" />
+    <title>HSK3 KOSAKATA</title>
+    <style>
+        :root {
+            --hanzi-font: 'FZKai-Z03', 'FZKai-Z03S', 'FZKai-Z03T',
+                          '方正楷体_GBK', '方正楷体', 'FZKTK--GBK1-0',
+                          'KaiTi', 'STKaiti', 'Kaiti SC', '楷体', serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            font-family: 'SimSun', 'NSimSun', '宋体', serif;
+            padding: 12px;
+        }
+
+        .phone-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 9 / 16;
+            background: linear-gradient(145deg, #f9d976 0%, #f39f86 30%, #fdfcfb 70%, #a8edea 100%);
+            border-radius: 36px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+            padding: 18px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: -20%; right: -20%;
+            width: 70%; height: 70%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .phone-frame::after {
+            content: '';
+            position: absolute;
+            bottom: -10%; left: -10%;
+            width: 60%; height: 60%;
+            background: radial-gradient(circle, rgba(72, 219, 251, 0.20) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: clamp(18px, 4.2vw, 30px);
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #6a3093, #a044ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .sub {
+            font-size: clamp(10px, 2.2vw, 16px);
+            color: #4a3a6a;
+            letter-spacing: 4px;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-top: -2px;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
+        }
+        .header .sub span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.35);
+            padding: 0 14px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .package-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+            flex-wrap: nowrap;
+        }
+        .package-btn {
+            font-family: inherit;
+            font-size: clamp(13px, 2.6vw, 17px);
+            font-weight: 700;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.7);
+            background: rgba(255,255,255,0.85);
+            color: #3d2a5a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .package-btn:active { transform: scale(0.92); }
+        .package-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .package-select {
+            font-family: inherit;
+            font-size: clamp(11px, 2.3vw, 15px);
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.85);
+            color: #3d2a5a;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+            min-width: 0;
+            max-width: 260px;
+        }
+        .package-code {
+            font-size: clamp(11px, 2.3vw, 15px);
+            color: #3d2a5a;
+            font-weight: 700;
+            background: rgba(255,215,0,0.55);
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.6);
+            flex-shrink: 0;
+        }
+
+        .card-wrapper {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-height: 0;
+            perspective: 1200px;
+            margin: 6px 0 8px 0;
+            cursor: pointer;
+        }
+
+        .card-flipper {
+            position: relative;
+            width: 100%; height: 100%;
+            transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            border-radius: 28px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .card-flipper.flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 22px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.92));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: box-shadow 0.3s, border-color 0.3s;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        .card-front.is-marked {
+            border: 2px solid rgba(255, 200, 0, 0.8);
+            box-shadow: inset 0 0 40px rgba(255, 215, 0, 0.2), 0 0 24px rgba(255, 200, 0, 0.45);
+        }
+
+        /* ===== HANZI — FZKai, ukuran adaptif per jumlah karakter ===== */
+        .card-front .hanzi {
+            font-family: var(--hanzi-font);
+            font-weight: normal;
+            color: #1a0a2e;
+            text-shadow: 0 4px 20px rgba(255, 200, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.05);
+            line-height: 1.1;
+            text-align: center;
+            word-break: break-word;
+            padding: 0 4px;
+            transition: transform 0.2s ease;
+        }
+        .card-front .hanzi[data-len="1"] { font-size: clamp(110px, 48vw, 210px); }
+        .card-front .hanzi[data-len="2"] { font-size: clamp(80px, 38vw, 165px); }
+        .card-front .hanzi[data-len="3"] { font-size: clamp(60px, 27vw, 120px); }
+        .card-front .hanzi[data-len="4"] { font-size: clamp(46px, 19vw, 88px); }
+        .card-front .hanzi[data-len="5"],
+        .card-front .hanzi[data-len="6"] { font-size: clamp(38px, 15vw, 72px); }
+
+        .card-front .tap-hint {
+            position: absolute;
+            bottom: 18px;
+            font-size: clamp(11px, 2vw, 14px);
+            color: #8888aa;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 4px 18px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+        }
+        .card-front .index-badge {
+            position: absolute;
+            top: 14px; right: 16px;
+            font-size: clamp(13px, 2.4vw, 18px);
+            color: #aaaacc;
+            font-weight: 300;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 14px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-front .mark-btn {
+            position: absolute;
+            top: 12px; left: 14px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(200, 170, 40, 0.5);
+            background: rgba(255, 255, 255, 0.85);
+            color: #b8a030;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 5;
+            padding: 0;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .card-front .mark-btn:hover {
+            transform: scale(1.08);
+            background: rgba(255, 250, 230, 0.95);
+        }
+        .card-front .mark-btn:active { transform: scale(0.9); }
+        .card-front .mark-btn.marked {
+            background: linear-gradient(135deg, #ffd54a, #ffb300);
+            color: #fff;
+            border-color: #ffb300;
+            box-shadow: 0 0 20px rgba(255, 179, 0, 0.7), 0 2px 10px rgba(0, 0, 0, 0.15);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, #fefefe, #f5f0ff);
+            border: 2px solid rgba(160, 120, 255, 0.25);
+            justify-content: flex-start;
+            padding-top: 20px;
+            gap: 4px;
+            overflow-y: auto;
+        }
+        .card-back::-webkit-scrollbar { width: 3px; }
+        .card-back::-webkit-scrollbar-thumb { background: #c0b0d0; border-radius: 10px; }
+
+        .card-back .back-pinyin {
+            font-size: clamp(22px, 5vw, 38px);
+            color: #e85d75;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+        .card-back .back-arti {
+            font-size: clamp(16px, 3.6vw, 28px);
+            color: #2d1b4e;
+            font-weight: 500;
+            background: rgba(232, 93, 117, 0.08);
+            padding: 4px 18px;
+            border-radius: 30px;
+            margin: 2px 0 8px 0;
+            text-align: center;
+        }
+        .card-back .contoh-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 0 4px;
+        }
+        .card-back .contoh-label {
+            font-size: clamp(12px, 2.2vw, 16px);
+            color: #8870aa;
+            letter-spacing: 3px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+        .card-back .contoh-hanzi {
+            font-family: var(--hanzi-font);
+            font-weight: normal;
+            font-size: clamp(20px, 4.4vw, 34px);
+            color: #1a0a2e;
+            text-align: center;
+            line-height: 1.5;
+            padding: 4px 0;
+            word-break: break-word;
+        }
+
+        /* ===== CONTOH PINYIN & ARTI — Times New Roman 14px ===== */
+        .card-back .contoh-pinyin {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            color: #e85d75;
+            font-weight: 400;
+            text-align: center;
+            line-height: 1.5;
+            opacity: 0.9;
+            word-break: break-word;
+        }
+        .card-back .contoh-arti {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            color: #4a3a6a;
+            font-weight: 400;
+            text-align: center;
+            line-height: 1.5;
+            background: rgba(160, 120, 255, 0.07);
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        /* ===== REVEAL BUTTON ===== */
+        .reveal-btn {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 13px;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(160,120,255,0.35);
+            background: rgba(160,120,255,0.10);
+            color: #5a3a8a;
+            cursor: pointer;
+            margin: 4px 0 2px 0;
+            transition: all 0.2s ease;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .reveal-btn:hover { background: rgba(160,120,255,0.22); }
+        .reveal-btn:active { transform: scale(0.95); }
+
+        .card-back .back-tap-hint {
+            position: absolute;
+            bottom: 14px;
+            font-size: clamp(10px, 1.8vw, 13px);
+            color: #aaaacc;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 2px 16px;
+            border-radius: 30px;
+        }
+        .card-back .mark-badge {
+            position: absolute;
+            top: 14px; left: 16px;
+            font-size: clamp(13px, 2.4vw, 18px);
+            color: #b8860b;
+            font-weight: 700;
+            background: rgba(255, 215, 0, 0.35);
+            padding: 2px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 200, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .dot-deco {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin: 2px 0 4px 0;
+        }
+        .dot-deco span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #d0b0e0;
+            opacity: 0.4;
+        }
+        .dot-deco span:nth-child(2) { background: #e85d75; opacity: 0.5; }
+        .dot-deco span:nth-child(3) { background: #48dbfb; opacity: 0.4; }
+
+        .card-back .content-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 2px;
+            padding: 4px 0;
+        }
+
+        .highlight-word { color: #e85d75; font-weight: 700; }
+
+        .nav-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            padding: 6px 0 0 0;
+            gap: 4px;
+        }
+        .nav-btn {
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-size: clamp(13px, 2.8vw, 20px);
+            font-weight: 600;
+            color: #3d2a5a;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            min-width: 44px;
+            justify-content: center;
+            white-space: nowrap;
+        }
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .nav-btn:active:not(:disabled) { transform: scale(0.94); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+
+        .nav-btn.prev-btn { background: rgba(255, 215, 0, 0.6); border-color: rgba(255, 215, 0, 0.3); }
+        .nav-btn.prev-btn:hover:not(:disabled) { background: rgba(255, 215, 0, 0.85); }
+        .nav-btn.next-btn { background: rgba(72, 219, 251, 0.6); border-color: rgba(72, 219, 251, 0.3); }
+        .nav-btn.next-btn:hover:not(:disabled) { background: rgba(72, 219, 251, 0.85); }
+        .nav-btn.random-btn {
+            background: rgba(255, 150, 100, 0.6);
+            border-color: rgba(255, 150, 100, 0.3);
+            font-size: clamp(12px, 2.6vw, 18px);
+        }
+        .nav-btn.random-btn:hover:not(:disabled) { background: rgba(255, 150, 100, 0.85); }
+        .nav-btn.mark-filter-btn {
+            background: rgba(255, 215, 0, 0.55);
+            border-color: rgba(255, 200, 0, 0.4);
+            font-size: clamp(12px, 2.6vw, 18px);
+        }
+        .nav-btn.mark-filter-btn.active {
+            background: linear-gradient(135deg, #ffd54a, #ffb300);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(255, 179, 0, 0.6);
+        }
+
+        .nav-counter {
+            font-size: clamp(13px, 2.6vw, 20px);
+            color: #3d2a5a;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            min-width: 50px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 440px) {
+            .phone-frame { border-radius: 24px; padding: 12px 10px 10px 10px; }
+            .card-face { padding: 16px 12px; border-radius: 20px; }
+            .card-front { padding-left: 8px; padding-right: 8px; }
+            .card-flipper { border-radius: 20px; }
+            .nav-btn { padding: 5px 8px; min-width: 34px; border-radius: 30px; font-size: clamp(10px, 2.2vw, 14px); }
+            .nav-counter { min-width: 40px; padding: 2px 8px; font-size: clamp(10px, 2vw, 14px); }
+            .card-front .mark-btn { width: 38px; height: 38px; font-size: 20px; top: 10px; left: 10px; }
+        }
+
+        /* 高度不足时收缩汉字，避免溢出 */
+        @media (max-height: 700px) {
+            .header h1 { font-size: clamp(14px, 3.6vw, 20px); }
+            .header .sub { font-size: clamp(8px, 1.8vw, 12px); }
+            .card-front .hanzi[data-len="1"] { font-size: clamp(80px, 36vw, 150px); }
+            .card-front .hanzi[data-len="2"] { font-size: clamp(64px, 29vw, 125px); }
+            .card-front .hanzi[data-len="3"] { font-size: clamp(50px, 21vw, 92px); }
+            .card-front .hanzi[data-len="4"] { font-size: clamp(40px, 15vw, 70px); }
+            .card-front .hanzi[data-len="5"],
+            .card-front .hanzi[data-len="6"] { font-size: clamp(32px, 12vw, 58px); }
+            .card-back .back-pinyin { font-size: clamp(16px, 4vw, 26px); }
+            .card-back .back-arti { font-size: clamp(12px, 3vw, 20px); }
+            .card-back .contoh-hanzi { font-size: clamp(15px, 3.4vw, 24px); }
+        }
+        @media (max-height: 600px) {
+            .card-front .hanzi[data-len="1"] { font-size: clamp(60px, 28vw, 110px); }
+            .card-front .hanzi[data-len="2"] { font-size: clamp(50px, 23vw, 95px); }
+            .card-front .hanzi[data-len="3"] { font-size: clamp(40px, 17vw, 72px); }
+            .card-front .hanzi[data-len="4"] { font-size: clamp(32px, 12vw, 56px); }
+            .card-front .hanzi[data-len="5"],
+            .card-front .hanzi[data-len="6"] { font-size: clamp(26px, 10vw, 46px); }
+            .card-back .back-pinyin { font-size: clamp(14px, 3.2vw, 20px); }
+            .card-back .back-arti { font-size: clamp(10px, 2.4vw, 16px); }
+            .card-back .contoh-hanzi { font-size: clamp(13px, 2.8vw, 20px); }
+            .header h1 { font-size: clamp(12px, 3vw, 16px); }
+            .header .sub { font-size: clamp(7px, 1.4vw, 10px); }
+        }
+        .card-wrapper:active .card-front .hanzi { transform: scale(0.96); }
+        .card-back { scrollbar-width: thin; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="phone-frame" id="app">
+        <div class="header">
+            <h1>✦ HSK3 KOSAKATA ✦</h1>
+            <div class="package-row">
+                <button class="package-btn" id="pkgPrev" title="Paket sebelumnya">◀</button>
+                <select id="packageSelect" class="package-select"></select>
+                <button class="package-btn" id="pkgNext" title="Paket berikutnya">▶</button>
+                <span class="package-code" id="packageCode">ALL</span>
+            </div>
+            <div class="sub"><span>by LCN Palembang</span></div>
+        </div>
+
+        <div class="card-wrapper" id="cardWrapper">
+            <div class="card-flipper" id="cardFlipper">
+                <div class="card-face card-front" id="cardFront">
+                    <button class="mark-btn" id="markBtn" title="Tandai kata ini (tidak tahu)">☆</button>
+                    <div class="index-badge" id="frontIndex">1 / 55</div>
+                    <div class="hanzi" id="hanziDisplay" data-len="2">以为</div>
+                    <div class="tap-hint">👆 klik untuk melihat</div>
+                </div>
+                <div class="card-face card-back" id="cardBack">
+                    <div class="mark-badge" id="markBadge" style="display:none;">★ DITANDAI</div>
+                    <div class="content-wrap">
+                        <div class="back-pinyin" id="pinyinDisplay">yǐ wéi</div>
+                        <div class="back-arti" id="artiDisplay">mengira</div>
+                        <div class="dot-deco"><span></span><span></span><span></span></div>
+                        <div class="contoh-section">
+                            <div class="contoh-label">— Contoh Kalimat —</div>
+                            <div class="contoh-hanzi" id="contohHanzi">我以为你是老师。</div>
+                            <button class="reveal-btn" id="revealBtn">👁 Tampilkan pinyin &amp; arti</button>
+                            <div class="contoh-pinyin" id="contohPinyin" style="display:none;">Wǒ yǐwéi nǐ shì lǎoshī.</div>
+                            <div class="contoh-arti" id="contohArti" style="display:none;">Saya mengira kamu adalah guru.</div>
+                        </div>
+                    </div>
+                    <div class="back-tap-hint">👆 klik untuk kembali</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <button class="nav-btn prev-btn" id="prevBtn" disabled>◀ Prev</button>
+            <div class="nav-counter" id="navCounter">1 / 55</div>
+            <button class="nav-btn mark-filter-btn" id="markFilterBtn" title="Tampilkan hanya kata yang ditandai">★ <span id="markCount">0</span></button>
+            <button class="nav-btn random-btn" id="randomBtn">🎲</button>
+            <button class="nav-btn next-btn" id="nextBtn">Next ▶</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA KOSAKATA HSK3 — 2 Pelajaran (55 kata)
+        // ============================================================
+        const baseData = [
+            // ================= 第一课 我们去机场接你们 =================
+            { lesson: 1, hanzi: '以为', pinyin: 'yǐ wéi', arti: 'mengira', contoh: '我以为你是老师。', contohPinyin: 'Wǒ yǐwéi nǐ shì lǎoshī.', contohArti: 'Saya mengira kamu adalah guru.' },
+            { lesson: 1, hanzi: '像', pinyin: 'xiàng', arti: 'seperti, mirip', contoh: '他像他爸爸。', contohPinyin: 'Tā xiàng tā bàba.', contohArti: 'Dia mirip ayahnya.' },
+            { lesson: 1, hanzi: '长', pinyin: 'cháng', arti: 'panjang', contoh: '这条路很长。', contohPinyin: 'Zhè tiáo lù hěn cháng.', contohArti: 'Jalan ini sangat panjang.' },
+            { lesson: 1, hanzi: '身高', pinyin: 'shēn gāo', arti: 'tinggi badan', contoh: '他的身高是一米八。', contohPinyin: 'Tā de shēngāo shì yī mǐ bā.', contohArti: 'Tinggi badannya satu meter delapan.' },
+            { lesson: 1, hanzi: '米', pinyin: 'mǐ', arti: 'meter; beras', contoh: '这张桌子有两米长。', contohPinyin: 'Zhè zhāng zhuōzi yǒu liǎng mǐ cháng.', contohArti: 'Meja ini panjangnya dua meter.' },
+            { lesson: 1, hanzi: '瘦', pinyin: 'shòu', arti: 'kurus', contoh: '她长得很瘦。', contohPinyin: 'Tā zhǎng de hěn shòu.', contohArti: 'Dia tumbuh dengan badan kurus.' },
+            { lesson: 1, hanzi: '接', pinyin: 'jiē', arti: 'menjemput', contoh: '我去机场接朋友。', contohPinyin: 'Wǒ qù jīchǎng jiē péngyou.', contohArti: 'Saya ke bandara menjemput teman.' },
+            { lesson: 1, hanzi: '行李', pinyin: 'xíng li', arti: 'bagasi, barang bawaan', contoh: '我的行李很重。', contohPinyin: 'Wǒ de xíngli hěn zhòng.', contohArti: 'Bagasi saya sangat berat.' },
+            { lesson: 1, hanzi: '丢', pinyin: 'diū', arti: 'hilang, kehilangan', contoh: '我的钱包丢了。', contohPinyin: 'Wǒ de qiánbāo diū le.', contohArti: 'Dompet saya hilang.' },
+            { lesson: 1, hanzi: '箱子', pinyin: 'xiāng zi', arti: 'koper, kotak', contoh: '这个箱子是我的。', contohPinyin: 'Zhège xiāngzi shì wǒ de.', contohArti: 'Koper ini milik saya.' },
+            { lesson: 1, hanzi: '号码', pinyin: 'hào mǎ', arti: 'nomor', contoh: '你的电话号码是多少？', contohPinyin: 'Nǐ de diànhuà hàomǎ shì duōshao?', contohArti: 'Berapa nomor teleponmu?' },
+            { lesson: 1, hanzi: '好像', pinyin: 'hǎo xiàng', arti: 'sepertinya', contoh: '他好像是新来的老师。', contohPinyin: 'Tā hǎoxiàng shì xīn lái de lǎoshī.', contohArti: 'Sepertinya dia guru baru.' },
+            { lesson: 1, hanzi: '重要', pinyin: 'zhòng yào', arti: 'penting', contoh: '这件事很重要。', contohPinyin: 'Zhè jiàn shì hěn zhòngyào.', contohArti: 'Hal ini sangat penting.' },
+            { lesson: 1, hanzi: '着急', pinyin: 'zháo jí', arti: 'cemas, khawatir', contoh: '别着急，还有时间。', contohPinyin: 'Bié zháojí, hái yǒu shíjiān.', contohArti: 'Jangan cemas, masih ada waktu.' },
+            { lesson: 1, hanzi: '护照', pinyin: 'hù zhào', arti: 'paspor', contoh: '请给我你的护照。', contohPinyin: 'Qǐng gěi wǒ nǐ de hùzhào.', contohArti: 'Tolong beri saya paspormu.' },
+            { lesson: 1, hanzi: '服务台', pinyin: 'fú wù tái', arti: 'meja layanan', contoh: '服务台在那边。', contohPinyin: 'Fúwùtái zài nàbiān.', contohArti: 'Meja layanan ada di sana.' },
+            { lesson: 1, hanzi: '应该', pinyin: 'yīng gāi', arti: 'seharusnya', contoh: '你应该多休息。', contohPinyin: 'Nǐ yīnggāi duō xiūxi.', contohArti: 'Kamu seharusnya lebih banyak istirahat.' },
+            { lesson: 1, hanzi: '站', pinyin: 'zhàn', arti: 'berdiri; stasiun', contoh: '他站在门口。', contohPinyin: 'Tā zhàn zài ménkǒu.', contohArti: 'Dia berdiri di pintu masuk.' },
+            { lesson: 1, hanzi: '中间', pinyin: 'zhōng jiān', arti: 'tengah', contoh: '他坐在我们中间。', contohPinyin: 'Tā zuò zài wǒmen zhōngjiān.', contohArti: 'Dia duduk di tengah-tengah kami.' },
+            { lesson: 1, hanzi: '短', pinyin: 'duǎn', arti: 'pendek', contoh: '这件衣服有点儿短。', contohPinyin: 'Zhè jiàn yīfu yǒudiǎnr duǎn.', contohArti: 'Baju ini agak pendek.' },
+            { lesson: 1, hanzi: '头发', pinyin: 'tóu fa', arti: 'rambut', contoh: '她的头发很长。', contohPinyin: 'Tā de tóufa hěn cháng.', contohArti: 'Rambutnya sangat panjang.' },
+            { lesson: 1, hanzi: '年轻', pinyin: 'nián qīng', arti: 'muda', contoh: '她看起来很年轻。', contohPinyin: 'Tā kàn qǐlái hěn niánqīng.', contohArti: 'Dia terlihat sangat muda.' },
+            { lesson: 1, hanzi: '发现', pinyin: 'fā xiàn', arti: 'menemukan', contoh: '我发现了一个问题。', contohPinyin: 'Wǒ fāxiàn le yī gè wèntí.', contohArti: 'Saya menemukan sebuah masalah.' },
+            { lesson: 1, hanzi: '不见', pinyin: 'bú jiàn', arti: 'tidak terlihat, hilang', contoh: '我的手机不见了。', contohPinyin: 'Wǒ de shǒujī bújiàn le.', contohArti: 'Handphone saya hilang.' },
+            { lesson: 1, hanzi: '带', pinyin: 'dài', arti: 'membawa', contoh: '请带一把伞。', contohPinyin: 'Qǐng dài yī bǎ sǎn.', contohArti: 'Tolong bawa sebuah payung.' },
+            { lesson: 1, hanzi: '帮助', pinyin: 'bāng zhù', arti: 'bantuan, membantu', contoh: '谢谢你的帮助。', contohPinyin: 'Xièxie nǐ de bāngzhù.', contohArti: 'Terima kasih atas bantuanmu.' },
+            { lesson: 1, hanzi: '照片', pinyin: 'zhào piàn', arti: 'foto', contoh: '这是我家的照片。', contohPinyin: 'Zhè shì wǒ jiā de zhàopiàn.', contohArti: 'Ini foto keluargaku.' },
+
+            // ================= 第二课 你们想吃什么就点什么 =================
+            { lesson: 2, hanzi: '菜单', pinyin: 'cài dān', arti: 'menu', contoh: '请给我菜单。', contohPinyin: 'Qǐng gěi wǒ càidān.', contohArti: 'Tolong beri saya menu.' },
+            { lesson: 2, hanzi: '又', pinyin: 'yòu', arti: 'lagi', contoh: '他又来了。', contohPinyin: 'Tā yòu lái le.', contohArti: 'Dia datang lagi.' },
+            { lesson: 2, hanzi: '饿', pinyin: 'è', arti: 'lapar', contoh: '我很饿。', contohPinyin: 'Wǒ hěn è.', contohArti: 'Saya sangat lapar.' },
+            { lesson: 2, hanzi: '渴', pinyin: 'kě', arti: 'haus', contoh: '我有点儿渴。', contohPinyin: 'Wǒ yǒudiǎnr kě.', contohArti: 'Saya agak haus.' },
+            { lesson: 2, hanzi: '客气', pinyin: 'kè qi', arti: 'sopan', contoh: '你太客气了。', contohPinyin: 'Nǐ tài kèqi le.', contohArti: 'Kamu terlalu sopan.' },
+            { lesson: 2, hanzi: '饮料', pinyin: 'yǐn liào', arti: 'minuman', contoh: '你想喝什么饮料？', contohPinyin: 'Nǐ xiǎng hē shénme yǐnliào?', contohArti: 'Kamu ingin minum minuman apa?' },
+            { lesson: 2, hanzi: '好久', pinyin: 'hǎo jiǔ', arti: 'lama (tidak jumpa)', contoh: '好久不见！', contohPinyin: 'Hǎojiǔ bú jiàn!', contohArti: 'Lama tidak jumpa!' },
+            { lesson: 2, hanzi: '服务', pinyin: 'fú wù', arti: 'layanan', contoh: '这里的服务很好。', contohPinyin: 'Zhèlǐ de fúwù hěn hǎo.', contohArti: 'Layanan di sini sangat baik.' },
+            { lesson: 2, hanzi: '员', pinyin: 'yuán', arti: 'petugas, anggota', contoh: '他是这儿的服务员。', contohPinyin: 'Tā shì zhèr de fúwùyuán.', contohArti: 'Dia pelayan di sini.' },
+            { lesson: 2, hanzi: '双', pinyin: 'shuāng', arti: 'sepasang', contoh: '我要一双筷子。', contohPinyin: 'Wǒ yào yī shuāng kuàizi.', contohArti: 'Saya mau sepasang sumpit.' },
+            { lesson: 2, hanzi: '筷子', pinyin: 'kuài zi', arti: 'sumpit', contoh: '请给我一双筷子。', contohPinyin: 'Qǐng gěi wǒ yī shuāng kuàizi.', contohArti: 'Tolong beri saya sepasang sumpit.' },
+            { lesson: 2, hanzi: '勺子', pinyin: 'sháo zi', arti: 'sendok', contoh: '这个勺子很小。', contohPinyin: 'Zhège sháozi hěn xiǎo.', contohArti: 'Sendok ini sangat kecil.' },
+            { lesson: 2, hanzi: '碗', pinyin: 'wǎn', arti: 'mangkuk', contoh: '我要一碗米饭。', contohPinyin: 'Wǒ yào yī wǎn mǐfàn.', contohArti: 'Saya mau semangkuk nasi.' },
+            { lesson: 2, hanzi: '马上', pinyin: 'mǎ shàng', arti: 'segera', contoh: '我马上就来。', contohPinyin: 'Wǒ mǎshàng jiù lái.', contohArti: 'Saya segera datang.' },
+            { lesson: 2, hanzi: '热情', pinyin: 'rè qíng', arti: 'ramah, antusias', contoh: '服务员很热情。', contohPinyin: 'Fúwùyuán hěn rèqíng.', contohArti: 'Pelayan sangat ramah.' },
+            { lesson: 2, hanzi: '尝', pinyin: 'cháng', arti: 'mencoba (rasa)', contoh: '请尝尝这个菜。', contohPinyin: 'Qǐng chángchang zhège cài.', contohArti: 'Silakan coba masakan ini.' },
+            { lesson: 2, hanzi: '记', pinyin: 'jì', arti: 'mencatat, mengingat', contoh: '请记一下我的电话。', contohPinyin: 'Qǐng jì yīxià wǒ de diànhuà.', contohArti: 'Tolong catat nomor telepon saya.' },
+            { lesson: 2, hanzi: '用', pinyin: 'yòng', arti: 'menggunakan', contoh: '我用手机上网。', contohPinyin: 'Wǒ yòng shǒujī shàngwǎng.', contohArti: 'Saya menggunakan HP untuk online.' },
+            { lesson: 2, hanzi: '鸡', pinyin: 'jī', arti: 'ayam', contoh: '我喜欢吃鸡肉。', contohPinyin: 'Wǒ xǐhuan chī jīròu.', contohArti: 'Saya suka makan daging ayam.' },
+            { lesson: 2, hanzi: '张', pinyin: 'zhāng', arti: '(penghitung lembar/bidang)', contoh: '这是一张照片。', contohPinyin: 'Zhè shì yī zhāng zhàopiàn.', contohArti: 'Ini sebuah foto.' },
+            { lesson: 2, hanzi: '不用', pinyin: 'bú yòng', arti: 'tidak perlu', contoh: '不用谢。', contohPinyin: 'Búyòng xiè.', contohArti: 'Tidak perlu berterima kasih.' },
+            { lesson: 2, hanzi: '选', pinyin: 'xuǎn', arti: 'memilih', contoh: '你想选哪个？', contohPinyin: 'Nǐ xiǎng xuǎn nǎge?', contohArti: 'Kamu ingin memilih yang mana?' },
+            { lesson: 2, hanzi: '外卖', pinyin: 'wài mài', arti: 'makanan pesan antar', contoh: '我们点外卖吧。', contohPinyin: 'Wǒmen diǎn wàimài ba.', contohArti: 'Kita pesan makanan antar saja.' },
+            { lesson: 2, hanzi: '方便', pinyin: 'fāng biàn', arti: 'praktis, nyaman', contoh: '在这儿买东西很方便。', contohPinyin: 'Zài zhèr mǎi dōngxi hěn fāngbiàn.', contohArti: 'Belanja di sini sangat praktis.' },
+            { lesson: 2, hanzi: '蛋糕', pinyin: 'dàn gāo', arti: 'kue', contoh: '生日蛋糕很好吃。', contohPinyin: 'Shēngrì dàngāo hěn hǎochī.', contohArti: 'Kue ulang tahun enak.' },
+            { lesson: 2, hanzi: '只', pinyin: 'zhī', arti: '(penghitung hewan)', contoh: '我有一只猫。', contohPinyin: 'Wǒ yǒu yī zhī māo.', contohArti: 'Saya punya seekor kucing.' },
+            { lesson: 2, hanzi: '方便面', pinyin: 'fāng biàn miàn', arti: 'mi instan', contoh: '我晚上吃方便面。', contohPinyin: 'Wǒ wǎnshang chī fāngbiànmiàn.', contohArti: 'Saya makan mi instan malam ini.' },
+            { lesson: 2, hanzi: '简单', pinyin: 'jiǎn dān', arti: 'sederhana, mudah', contoh: '这个问题很简单。', contohPinyin: 'Zhège wèntí hěn jiǎndān.', contohArti: 'Soal ini sangat mudah.' }
+        ];
+
+        // ============================================================
+        //  STORAGE — TANDAI KATA
+        // ============================================================
+        const STORAGE_KEY = 'hsk3_marked_words_v1';
+        let markedSet = new Set();
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (Array.isArray(saved)) markedSet = new Set(saved);
+        } catch (e) { markedSet = new Set(); }
+
+        function wordKey(w) { return `L${w.lesson}::${w.hanzi}`; }
+        function isMarked(w) { return markedSet.has(wordKey(w)); }
+        function saveMarks() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(markedSet))); } catch (e) {}
+        }
+        function toggleMarkOn(w) {
+            const key = wordKey(w);
+            if (markedSet.has(key)) markedSet.delete(key);
+            else markedSet.add(key);
+            saveMarks();
+        }
+        function getMarkedWords() {
+            return baseData.filter(w => markedSet.has(wordKey(w)));
+        }
+
+        // ============================================================
+        //  PAKET
+        // ============================================================
+        const lessonTitles = {
+            1: '第一课 我们去机场接你们',
+            2: '第二课 你们想吃什么就点什么'
+        };
+
+        const byLesson = {};
+        baseData.forEach(w => {
+            if (!byLesson[w.lesson]) byLesson[w.lesson] = [];
+            byLesson[w.lesson].push(w);
+        });
+
+        const packages = [];
+        Object.keys(byLesson).map(Number).sort((a, b) => a - b).forEach(num => {
+            packages.push({
+                code: `PKT-${String(num).padStart(2, '0')}`,
+                title: lessonTitles[num] || `Pelajaran ${num}`,
+                words: byLesson[num],
+                type: 'lesson'
+            });
+        });
+
+        const MARK_PACKAGE_INDEX = packages.length;
+        packages.push({
+            code: '★',
+            title: 'Kata yang Ditandai',
+            words: [],
+            type: 'marked'
+        });
+
+        const ALL_PACKAGE_INDEX = packages.length;
+        packages.push({
+            code: 'ALL',
+            title: `📚 SEMUA KOSAKATA`,
+            words: [...baseData],
+            type: 'all'
+        });
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let currentPackageIndex = ALL_PACKAGE_INDEX;
+        let currentData = [];
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        const cardFlipper = document.getElementById('cardFlipper');
+        const cardWrapper = document.getElementById('cardWrapper');
+        const cardFront = document.getElementById('cardFront');
+        const hanziDisplay = document.getElementById('hanziDisplay');
+        const frontIndex = document.getElementById('frontIndex');
+        const pinyinDisplay = document.getElementById('pinyinDisplay');
+        const artiDisplay = document.getElementById('artiDisplay');
+        const contohHanzi = document.getElementById('contohHanzi');
+        const contohPinyin = document.getElementById('contohPinyin');
+        const contohArti = document.getElementById('contohArti');
+        const navCounter = document.getElementById('navCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const packageSelect = document.getElementById('packageSelect');
+        const packageCode = document.getElementById('packageCode');
+        const pkgPrev = document.getElementById('pkgPrev');
+        const pkgNext = document.getElementById('pkgNext');
+        const markBtn = document.getElementById('markBtn');
+        const markBadge = document.getElementById('markBadge');
+        const markFilterBtn = document.getElementById('markFilterBtn');
+        const markCountEl = document.getElementById('markCount');
+        const revealBtn = document.getElementById('revealBtn');
+
+        // ============================================================
+        //  REVEAL STATE
+        // ============================================================
+        let isRevealShown = false;
+
+        function resetReveal() {
+            isRevealShown = false;
+            contohPinyin.style.display = 'none';
+            contohArti.style.display = 'none';
+            revealBtn.textContent = '👁 Tampilkan pinyin & arti';
+        }
+
+        function toggleReveal(e) {
+            if (e) e.stopPropagation();
+            isRevealShown = !isRevealShown;
+            if (isRevealShown) {
+                contohPinyin.style.display = '';
+                contohArti.style.display = '';
+                revealBtn.textContent = '🙈 Sembunyikan pinyin & arti';
+            } else {
+                contohPinyin.style.display = 'none';
+                contohArti.style.display = 'none';
+                revealBtn.textContent = '👁 Tampilkan pinyin & arti';
+            }
+        }
+
+        revealBtn.addEventListener('click', toggleReveal);
+
+        // ============================================================
+        //  RENDER
+        // ============================================================
+        function renderCard(index) {
+            const data = currentData[index];
+            if (!data) {
+                hanziDisplay.textContent = '—';
+                hanziDisplay.dataset.len = '1';
+                frontIndex.textContent = '0 / 0';
+                navCounter.textContent = '0 / 0';
+                pinyinDisplay.textContent = '';
+                artiDisplay.textContent = '';
+                contohHanzi.textContent = '';
+                contohPinyin.textContent = '';
+                contohArti.textContent = '';
+                resetReveal();
+                markBtn.textContent = '☆';
+                markBtn.classList.remove('marked');
+                cardFront.classList.remove('is-marked');
+                markBadge.style.display = 'none';
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                return;
+            }
+            const total = currentData.length;
+
+            hanziDisplay.textContent = data.hanzi;
+            const len = Array.from(data.hanzi).length;
+            hanziDisplay.dataset.len = String(Math.min(len, 6));
+            frontIndex.textContent = `${index + 1} / ${total}`;
+            pinyinDisplay.textContent = data.pinyin;
+            artiDisplay.textContent = data.arti;
+
+            const target = data.hanzi;
+            let contohHtml = data.contoh;
+            if (target && contohHtml) {
+                try {
+                    const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(escaped, 'g');
+                    contohHtml = contohHtml.replace(regex, '<span class="highlight-word">' + target + '</span>');
+                } catch (err) {}
+            }
+            contohHanzi.innerHTML = contohHtml;
+            contohPinyin.textContent = data.contohPinyin;
+            contohArti.textContent = data.contohArti;
+
+            resetReveal();
+
+            navCounter.textContent = `${index + 1} / ${total}`;
+            prevBtn.disabled = (index === 0);
+            nextBtn.disabled = (index === total - 1);
+
+            const marked = isMarked(data);
+            markBtn.textContent = marked ? '★' : '☆';
+            markBtn.classList.toggle('marked', marked);
+            cardFront.classList.toggle('is-marked', marked);
+            markBadge.style.display = marked ? 'block' : 'none';
+
+            if (isFlipped) {
+                cardFlipper.classList.remove('flipped');
+                isFlipped = false;
+            }
+        }
+
+        function goTo(index) {
+            if (index < 0 || index >= currentData.length) return;
+            currentIndex = index;
+            renderCard(currentIndex);
+        }
+        function nextCard() { if (currentIndex < currentData.length - 1) goTo(currentIndex + 1); }
+        function prevCard() { if (currentIndex > 0) goTo(currentIndex - 1); }
+
+        // ============================================================
+        //  SHUFFLE
+        // ============================================================
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+            }
+            return arr;
+        }
+        function shuffleCards() {
+            if (currentData.length < 2) return;
+            shuffleArray(currentData);
+            currentIndex = 0;
+            renderCard(0);
+        }
+
+        // ============================================================
+        //  LOAD PACKAGE
+        // ============================================================
+        function loadPackage(index) {
+            if (index < 0 || index >= packages.length) return;
+            currentPackageIndex = index;
+            const pkg = packages[index];
+
+            if (pkg.type === 'marked') {
+                currentData = getMarkedWords();
+                if (currentData.length === 0) {
+                    currentData = [];
+                    currentIndex = 0;
+                    isFlipped = false;
+                    cardFlipper.classList.remove('flipped');
+                    renderCard(0);
+                    packageSelect.value = String(currentPackageIndex);
+                    packageCode.textContent = pkg.code;
+                    pkgPrev.disabled = (currentPackageIndex === 0);
+                    pkgNext.disabled = (currentPackageIndex === packages.length - 1);
+                    return;
+                }
+            } else {
+                currentData = pkg.words.slice();
+            }
+
+            shuffleArray(currentData);
+            currentIndex = 0;
+            isFlipped = false;
+            cardFlipper.classList.remove('flipped');
+            renderCard(0);
+
+            packageSelect.value = String(currentPackageIndex);
+            packageCode.textContent = pkg.code;
+            pkgPrev.disabled = (currentPackageIndex === 0);
+            pkgNext.disabled = (currentPackageIndex === packages.length - 1);
+        }
+
+        // ============================================================
+        //  TANDAI — Update UI
+        // ============================================================
+        function updateMarkCountUI() {
+            const count = markedSet.size;
+            markCountEl.textContent = count;
+            const markOpt = packageSelect.querySelector(`option[value="${MARK_PACKAGE_INDEX}"]`);
+            if (markOpt) {
+                markOpt.textContent = `★ TANDAI · Kata yang Ditandai (${count})`;
+            }
+            markFilterBtn.classList.toggle('active', currentPackageIndex === MARK_PACKAGE_INDEX);
+        }
+
+        function refreshCurrentCardMarkUI() {
+            const data = currentData[currentIndex];
+            if (!data) return;
+            const marked = isMarked(data);
+            markBtn.textContent = marked ? '★' : '☆';
+            markBtn.classList.toggle('marked', marked);
+            cardFront.classList.toggle('is-marked', marked);
+            markBadge.style.display = marked ? 'block' : 'none';
+        }
+
+        function onToggleMark() {
+            const data = currentData[currentIndex];
+            if (!data) return;
+            const wasMarked = isMarked(data);
+            toggleMarkOn(data);
+
+            if (currentPackageIndex === MARK_PACKAGE_INDEX) {
+                if (wasMarked) {
+                    currentData.splice(currentIndex, 1);
+                    if (currentData.length === 0) {
+                        updateMarkCountUI();
+                        renderCard(0);
+                        navCounter.textContent = `0 / 0`;
+                        frontIndex.textContent = `0 / 0`;
+                        prevBtn.disabled = true;
+                        nextBtn.disabled = true;
+                        return;
+                    }
+                    if (currentIndex >= currentData.length) {
+                        currentIndex = currentData.length - 1;
+                    }
+                    renderCard(currentIndex);
+                } else {
+                    refreshCurrentCardMarkUI();
+                }
+            } else {
+                refreshCurrentCardMarkUI();
+            }
+            updateMarkCountUI();
+        }
+
+        // ============================================================
+        //  FLIP
+        // ============================================================
+        function toggleFlip(e) {
+            if (e.target.closest('.nav-btn') || e.target.closest('.nav-bar') ||
+                e.target.closest('.package-select') || e.target.closest('.package-row') ||
+                e.target.closest('.package-btn') || e.target.closest('.mark-btn') ||
+                e.target.closest('.reveal-btn')) return;
+            cardFlipper.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                resetReveal();
+            }
+        }
+
+        // ============================================================
+        //  KEYBOARD
+        // ============================================================
+        function handleKeydown(e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+            else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleFlip(e); }
+            else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); onToggleMark(); }
+        }
+
+        // ============================================================
+        //  DISABLE FUNCTIONS
+        // ============================================================
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('selectstart', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            if (
+                (e.ctrlKey && ['c','C','x','X','a','A','u','U','s','S','p','P'].indexOf(e.key) !== -1) ||
+                e.key === 'F12' ||
+                (e.ctrlKey && e.key === 'F12') ||
+                (e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].indexOf(e.key) !== -1) ||
+                e.key === 'PrintScreen'
+            ) {
+                e.preventDefault();
+                return false;
+            }
+        }, true);
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        packages.forEach((pkg, i) => {
+            const opt = document.createElement('option');
+            opt.value = String(i);
+            if (pkg.type === 'marked') {
+                opt.textContent = `★ TANDAI · Kata yang Ditandai (0)`;
+            } else {
+                opt.textContent = `${pkg.code} · ${pkg.title} (${pkg.words.length})`;
+            }
+            packageSelect.appendChild(opt);
+        });
+
+        packageSelect.addEventListener('change', (e) => {
+            loadPackage(parseInt(e.target.value, 10));
+        });
+        pkgPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (currentPackageIndex > 0) loadPackage(currentPackageIndex - 1);
+        });
+        pkgNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (currentPackageIndex < packages.length - 1) loadPackage(currentPackageIndex + 1);
+        });
+
+        markBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onToggleMark();
+        });
+
+        markFilterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (currentPackageIndex === MARK_PACKAGE_INDEX) {
+                loadPackage(ALL_PACKAGE_INDEX);
+            } else {
+                loadPackage(MARK_PACKAGE_INDEX);
+            }
+        });
+
+        cardWrapper.addEventListener('click', toggleFlip);
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevCard(); });
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextCard(); });
+        randomBtn.addEventListener('click', (e) => { e.stopPropagation(); shuffleCards(); });
+        document.addEventListener('keydown', handleKeydown);
+
+        updateMarkCountUI();
+        loadPackage(ALL_PACKAGE_INDEX);
+
+        // ============================================================
+        //  SWIPE
+        // ============================================================
+        let touchStartX = 0;
+        let touchStartY = 0;
+        cardWrapper.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }, { passive: true });
+
+        cardWrapper.addEventListener('touchend', (e) => {
+            if (touchStartX === 0) return;
+            const touchEnd = e.changedTouches[0];
+            const deltaX = touchEnd.clientX - touchStartX;
+            const deltaY = touchEnd.clientY - touchStartY;
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
+                if (deltaX < 0) nextCard();
+                else prevCard();
+            }
+            touchStartX = 0;
+            touchStartY = 0;
+        }, { passive: true });
+
+        console.log(`✅ HSK3 KOSAKATA — ${packages.length} paket siap!`);
+        console.log(`📚 Total kosakata: ${baseData.length}`);
+        console.log(`★ Fitur tandai: klik bintang di kiri atas kartu (shortcut: M)`);
+    </script>
+
+</body>
+</html>
